@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Email Validation | ExportDesk{% endblock %}
+{% block page_heading %}Email Validation{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Email Validation</h1><p>Check the email address format of your saved buyer contacts.</p></div><form method="post"><button class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i> Validate All Emails</button></form></div>
+<div class="info-note mb-3"><i class="bi bi-info-circle"></i><span>Format validation checks whether an address looks correctly structured. It does not confirm that the mailbox exists.</span></div>
+<div class="content-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Company</th><th>Contact</th><th>Email Address</th><th>Validation Result</th></tr></thead><tbody>{% for lead in leads %}<tr><td class="fw-semibold">{{ lead.company }}</td><td>{{ lead.contact_name }}</td><td>{{ lead.email or 'Not provided' }}</td><td><span class="status-pill {{ lead.email_status|lower }}">{{ lead.email_status }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty-state">No buyer records found.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
